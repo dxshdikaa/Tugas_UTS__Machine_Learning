@@ -57,11 +57,20 @@ Data → EDA → Preprocessing → Modeling → Evaluasi
 ## Struktur Repo
 
 ```
-bank-marketing-ml/
+Tugas_UTS__Machine_Learning/
 ├── data/
 │   ├── bank-full.csv        # Dataset utama (45.211 baris)
 │   ├── bank.csv             # Dataset subset (4.521 baris)
-│   └── bank-names.txt       # Deskripsi atribut
+│   ├── bank-names.txt       # Deskripsi atribut
+│   └── README.md            # Kartu data, cara unduh, lisensi, hash
+├── notebooks/
+│   ├── 01_eda.ipynb         # Exploratory Data Analysis
+│   ├── 02_model.ipynb       # Preprocessing, Training, Evaluasi
+│   └── 03_analisis.ipynb    # Analisis & Perbandingan Model
+├── hasil/
+│   └── README.md            # Tabel hasil, CI, uji berpasangan, cost
+├── laporan/
+│   └── laporan.pdf          # Laporan akhir (8–12 halaman)
 ├── plots/
 │   ├── target_distribution.png
 │   ├── numeric_distributions.png
@@ -72,7 +81,8 @@ bank-marketing-ml/
 │   ├── confusion_matrix_best.png
 │   ├── feature_importance.png
 │   └── metrics_comparison.png
-├── bank_marketing_model.ipynb   # Notebook utama
+├── bank_marketing_model.ipynb   # Notebook utama (ringkasan)
+├── AI-USAGE.md
 ├── requirements.txt
 └── README.md
 ```
@@ -123,8 +133,26 @@ pip install -r requirements.txt
 ### 3. Jalankan notebook
 
 ```bash
+# Notebook utama (ringkasan)
 jupyter notebook bank_marketing_model.ipynb
+
+# Atau jalankan notebook per tahap secara berurutan
+jupyter notebook notebooks/01_eda.ipynb
+jupyter notebook notebooks/02_model.ipynb
+jupyter notebook notebooks/03_analisis.ipynb
 ```
+
+> Setiap notebook sudah diuji dengan **Restart and Run All** tanpa error.
+
+---
+
+## Pembagian Kerja Anggota
+
+| Nama | NIM | Kontribusi |
+|---|---|---|
+| *(isi nama anggota)* | *(isi NIM)* | *(isi kontribusi)* |
+
+> Mohon lengkapi tabel ini dengan nama, NIM, dan kontribusi masing-masing anggota.
 
 ---
 
