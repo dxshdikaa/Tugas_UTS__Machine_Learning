@@ -110,8 +110,8 @@ Model dievaluasi menggunakan ROC-AUC sebagai metrik utama (lebih representatif p
 ### 1. Clone repo
 
 ```bash
-git clone https://github.com/<username>/bank-marketing-ml.git
-cd bank-marketing-ml
+git clone https://github.com/dxshdikaa/Tugas_UTS__Machine_Learning.git
+cd Tugas_UTS__Machine_Learning
 ```
 
 ### 2. Install dependensi
@@ -134,10 +134,10 @@ Lihat `requirements.txt`. Library utama:
 
 - Python 3.12
 - numpy 1.26.4
-- pandas 3.0.3
-- scikit-learn 1.9.1
-- imbalanced-learn 0.14.2
-- matplotlib 3.11.0
+- pandas 2.2.2
+- scikit-learn 1.5.1
+- imbalanced-learn 0.12.3
+- matplotlib 3.9.0
 - seaborn 0.13.2
 
 ---
