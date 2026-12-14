@@ -150,9 +150,8 @@ jupyter notebook notebooks/03_analisis.ipynb
 
 | Nama | NIM | Kontribusi |
 |---|---|---|
-| *(isi nama anggota)* | *(isi NIM)* | *(isi kontribusi)* |
-
-> Mohon lengkapi tabel ini dengan nama, NIM, dan kontribusi masing-masing anggota.
+| Rifqi Anwar Sidiq | 251552010030 | EDA, Preprocessing, Modeling, Evaluasi, Laporan |
+| Dika Aldiansyah | 251552010044 | EDA, Analisis Perbandingan Model, Visualisasi, Presentasi |
 
 ---
 
