@@ -1,4 +1,4 @@
-from pptx import Presentation
+﻿from pptx import Presentation
 from pptx.util import Inches, Pt, Emu
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
@@ -49,7 +49,7 @@ def txb(slide, text, l, t, w, h, size=20, bold=False, color=None, align=PP_ALIGN
     run.font.color.rgb = color if color else ABU
     return tb
 
-def bullet_box(slide, items, l, t, w, h, size=16, color=None, indent="  •  "):
+def bullet_box(slide, items, l, t, w, h, size=16, color=None, indent="  *  "):
     tb = slide.shapes.add_textbox(Inches(l), Inches(t), Inches(w), Inches(h))
     tf = tb.text_frame
     tf.word_wrap = True
@@ -62,13 +62,13 @@ def bullet_box(slide, items, l, t, w, h, size=16, color=None, indent="  •  "):
         run.font.color.rgb = color if color else ABU
 
 # ════════════════════════════════════════════════════════
-# SLIDE 1 — COVER
+# SLIDE 1 - COVER
 # ════════════════════════════════════════════════════════
 sl = prs.slides.add_slide(blank)
 bg(sl, BIRU_TUA)
 rect(sl, 0, 5.5, 13.33, 2.0, BIRU_MUDA)
 
-txb(sl, "TUGAS UTS — MACHINE LEARNING", 0.5, 0.4, 12, 0.7,
+txb(sl, "TUGAS UTS - MACHINE LEARNING", 0.5, 0.4, 12, 0.7,
     size=20, bold=True, color=BIRU_MUDA, align=PP_ALIGN.CENTER)
 txb(sl, "Prediksi Keberhasilan Kampanye\nTelemarketing Bank", 0.5, 1.1, 12, 1.6,
     size=34, bold=True, color=PUTIH, align=PP_ALIGN.CENTER)
@@ -83,7 +83,7 @@ txb(sl, "Mata Kuliah Machine Learning  |  2024", 0.5, 6.7, 12, 0.5,
     size=14, color=ABU_MUDA, align=PP_ALIGN.CENTER)
 
 # ════════════════════════════════════════════════════════
-# SLIDE 2 — LATAR BELAKANG
+# SLIDE 2 - LATAR BELAKANG
 # ════════════════════════════════════════════════════════
 sl = prs.slides.add_slide(blank)
 bg(sl, ABU_MUDA)
@@ -108,7 +108,7 @@ bullet_box(sl, [
 ], 7.0, 2.1, 5.7, 4.0, size=15)
 
 # ════════════════════════════════════════════════════════
-# SLIDE 3 — RUMUSAN MASALAH & TUJUAN
+# SLIDE 3 - RUMUSAN MASALAH & TUJUAN
 # ════════════════════════════════════════════════════════
 sl = prs.slides.add_slide(blank)
 bg(sl, ABU_MUDA)
@@ -133,7 +133,7 @@ bullet_box(sl, [
 ], 7.0, 2.1, 5.7, 4.0, size=15)
 
 # ════════════════════════════════════════════════════════
-# SLIDE 4 — DATASET
+# SLIDE 4 - DATASET
 # ════════════════════════════════════════════════════════
 sl = prs.slides.add_slide(blank)
 bg(sl, ABU_MUDA)
@@ -165,11 +165,11 @@ for i, (val, lbl) in enumerate(cols):
     txb(sl, lbl, x, 3.85, 2.9, 0.4, size=13, bold=True, color=BIRU_TUA)
     txb(sl, val, x, 4.25, 2.9, 0.6, size=13, color=ABU)
 
-txb(sl, "Sumber: UCI Machine Learning Repository — Moro et al. (2014)",
+txb(sl, "Sumber: UCI Machine Learning Repository - Moro et al. (2014)",
     0.6, 6.8, 12, 0.4, size=12, color=ABU, align=PP_ALIGN.CENTER)
 
 # ════════════════════════════════════════════════════════
-# SLIDE 5 — METODOLOGI
+# SLIDE 5 - METODOLOGI
 # ════════════════════════════════════════════════════════
 sl = prs.slides.add_slide(blank)
 bg(sl, ABU_MUDA)
@@ -191,7 +191,7 @@ for i, (num, title, detail) in enumerate(steps):
     rect(sl, x, 2.25, 2.2, 2.5, PUTIH, BIRU_MUDA)
     txb(sl, detail, x+0.1, 2.35, 2.0, 2.3, size=14, color=ABU, align=PP_ALIGN.CENTER)
     if i < 4:
-        txb(sl, "→", x+2.2, 2.6, 0.3, 0.5, size=20, bold=True, color=BIRU_TUA)
+        txb(sl, ">>", x+2.2, 2.6, 0.3, 0.5, size=20, bold=True, color=BIRU_TUA)
 
 txb(sl, "SMOTE hanya diterapkan pada data training untuk mencegah data leakage",
     0.5, 5.1, 12.3, 0.5, size=14, color=BIRU_TUA, align=PP_ALIGN.CENTER)
@@ -202,7 +202,7 @@ txb(sl, "Cross Validation: 5-Fold Stratified K-Fold  |  Metrik Utama: ROC-AUC",
     0.6, 6.15, 12.1, 0.5, size=15, color=ABU, align=PP_ALIGN.CENTER)
 
 # ════════════════════════════════════════════════════════
-# SLIDE 6 — EDA
+# SLIDE 6 - EDA
 # ════════════════════════════════════════════════════════
 sl = prs.slides.add_slide(blank)
 bg(sl, ABU_MUDA)
@@ -213,10 +213,10 @@ txb(sl, "Exploratory Data Analysis (EDA)", 0.5, 0.2, 12, 0.9,
 rect(sl, 0.4, 1.5, 5.8, 5.6, PUTIH, BIRU_MUDA)
 txb(sl, "Distribusi Kelas Target", 0.6, 1.6, 5.4, 0.5, size=17, bold=True, color=BIRU_TUA)
 rect(sl, 0.6, 2.2, 3.5, 0.6, BIRU_TUA)
-txb(sl, "NO  —  39.922 (88,3%)", 0.7, 2.25, 3.3, 0.5, size=14, color=PUTIH, bold=True)
+txb(sl, "NO  -  39.922 (88,3%)", 0.7, 2.25, 3.3, 0.5, size=14, color=PUTIH, bold=True)
 rect(sl, 0.6, 2.9, 1.0, 0.6, BIRU_MUDA)
-txb(sl, "YES  —  5.289 (11,7%)", 0.7, 2.95, 3.3, 0.5, size=14, color=ABU, bold=True)
-txb(sl, "→ Dataset sangat tidak seimbang\n→ Perlu penanganan class imbalance\n→ SMOTE diterapkan saat preprocessing",
+txb(sl, "YES  -  5.289 (11,7%)", 0.7, 2.95, 3.3, 0.5, size=14, color=ABU, bold=True)
+txb(sl, ">> Dataset sangat tidak seimbang\n>> Perlu penanganan class imbalance\n>> SMOTE diterapkan saat preprocessing",
     0.6, 3.6, 5.3, 1.5, size=14, color=ABU)
 
 rect(sl, 6.8, 1.5, 6.1, 5.6, PUTIH, BIRU_MUDA)
@@ -230,7 +230,7 @@ bullet_box(sl, [
 ], 7.0, 2.2, 5.7, 4.5, size=15)
 
 # ════════════════════════════════════════════════════════
-# SLIDE 7 — PREPROCESSING
+# SLIDE 7 - PREPROCESSING
 # ════════════════════════════════════════════════════════
 sl = prs.slides.add_slide(blank)
 bg(sl, ABU_MUDA)
@@ -257,12 +257,12 @@ for i, (title, details) in enumerate(steps2):
         txb(sl, f"• {d}", x+0.2, 2.4 + j*1.5, 3.6, 1.4, size=15, color=ABU)
 
 # ════════════════════════════════════════════════════════
-# SLIDE 8 — MODELING
+# SLIDE 8 - MODELING
 # ════════════════════════════════════════════════════════
 sl = prs.slides.add_slide(blank)
 bg(sl, ABU_MUDA)
 rect(sl, 0, 0, 13.33, 1.3, BIRU_TUA)
-txb(sl, "Modeling — 6 Algoritma", 0.5, 0.2, 12, 0.9, size=30, bold=True, color=PUTIH)
+txb(sl, "Modeling - 6 Algoritma", 0.5, 0.2, 12, 0.9, size=30, bold=True, color=PUTIH)
 
 models = [
     ("Logistic\nRegression", "Baseline linear\nSederhana & interpretatif"),
@@ -281,11 +281,11 @@ for i, (name, desc) in enumerate(models):
     txb(sl, name, x+0.1, y+0.05, 3.8, 0.9, size=16, bold=True, color=PUTIH, align=PP_ALIGN.CENTER)
     txb(sl, desc, x+0.1, y+1.05, 3.8, 0.8, size=13, color=ABU)
 
-txb(sl, "★ = Model Ensemble (Random Forest & Gradient Boosting) — performa terbaik",
+txb(sl, "* = Model Ensemble (Random Forest & Gradient Boosting) - performa terbaik",
     0.5, 7.0, 12.3, 0.4, size=13, bold=True, color=BIRU_TUA, align=PP_ALIGN.CENTER)
 
 # ════════════════════════════════════════════════════════
-# SLIDE 9 — HASIL PERBANDINGAN
+# SLIDE 9 - HASIL PERBANDINGAN
 # ════════════════════════════════════════════════════════
 sl = prs.slides.add_slide(blank)
 bg(sl, ABU_MUDA)
@@ -294,8 +294,8 @@ txb(sl, "Hasil Perbandingan Model", 0.5, 0.2, 12, 0.9, size=30, bold=True, color
 
 headers = ["Model", "Accuracy", "F1-Score", "ROC-AUC", "CV AUC"]
 rows_data = [
-    ("Random Forest ★",    "0.890", "0.650", "0.930", "0.980"),
-    ("Gradient Boosting ★","0.880", "0.630", "0.920", "0.975"),
+    ("Random Forest *",    "0.890", "0.650", "0.930", "0.980"),
+    ("Gradient Boosting *","0.880", "0.630", "0.920", "0.975"),
     ("KNN",                "0.860", "0.590", "0.880", "0.950"),
     ("Logistic Regression","0.840", "0.560", "0.890", "0.930"),
     ("Decision Tree",      "0.850", "0.580", "0.850", "0.920"),
@@ -318,16 +318,16 @@ for i, row in enumerate(rows_data):
         align = PP_ALIGN.LEFT if j == 0 else PP_ALIGN.CENTER
         txb(sl, val, x+0.05, y+0.1, w-0.1, 0.55, size=13, bold=bold, color=color, align=align)
 
-txb(sl, "★ Model terbaik  |  Metrik utama: ROC-AUC (lebih representatif pada dataset imbalanced)",
+txb(sl, "* Model terbaik  |  Metrik utama: ROC-AUC (lebih representatif pada dataset imbalanced)",
     0.5, 6.85, 12.3, 0.45, size=12, color=BIRU_TUA, align=PP_ALIGN.CENTER)
 
 # ════════════════════════════════════════════════════════
-# SLIDE 10 — MODEL TERBAIK
+# SLIDE 10 - MODEL TERBAIK
 # ════════════════════════════════════════════════════════
 sl = prs.slides.add_slide(blank)
 bg(sl, ABU_MUDA)
 rect(sl, 0, 0, 13.33, 1.3, BIRU_TUA)
-txb(sl, "Model Terbaik — Random Forest", 0.5, 0.2, 12, 0.9, size=30, bold=True, color=PUTIH)
+txb(sl, "Model Terbaik - Random Forest", 0.5, 0.2, 12, 0.9, size=30, bold=True, color=PUTIH)
 
 metrics = [("ROC-AUC", "0.930"), ("Accuracy", "0.890"), ("F1-Score", "0.650"), ("CV AUC", "0.980")]
 for i, (lbl, val) in enumerate(metrics):
@@ -353,14 +353,14 @@ rect(sl, 6.8, 3.3, 6.1, 3.8, PUTIH, BIRU_MUDA)
 txb(sl, "Keunggulan Random Forest", 7.0, 3.4, 5.7, 0.5, size=16, bold=True, color=BIRU_TUA)
 bullet_box(sl, [
     "ROC-AUC tertinggi di semua model",
-    "Stabil — std CV hanya 0.002",
+    "Stabil - std CV hanya 0.002",
     "Tahan terhadap overfitting",
     "Konsisten dengan Moro et al. (2014)",
     "Total estimasi cost terendah\ndari analisis bisnis",
 ], 7.0, 3.95, 5.7, 3.0, size=15)
 
 # ════════════════════════════════════════════════════════
-# SLIDE 11 — KESIMPULAN & SARAN
+# SLIDE 11 - KESIMPULAN & SARAN
 # ════════════════════════════════════════════════════════
 sl = prs.slides.add_slide(blank)
 bg(sl, ABU_MUDA)
@@ -386,7 +386,7 @@ bullet_box(sl, [
 ], 7.0, 2.2, 5.7, 4.5, size=15)
 
 # ════════════════════════════════════════════════════════
-# SLIDE 12 — DAFTAR PUSTAKA
+# SLIDE 12 - DAFTAR PUSTAKA
 # ════════════════════════════════════════════════════════
 sl = prs.slides.add_slide(blank)
 bg(sl, BIRU_TUA)
@@ -412,3 +412,4 @@ out = r"C:\Users\DELL G3 15\Tugas_UTS__Machine_Learning\laporan\slide_presentasi
 prs.save(out)
 print(f"Slide berhasil dibuat: {out}")
 print(f"Total slide: {len(prs.slides)}")
+
