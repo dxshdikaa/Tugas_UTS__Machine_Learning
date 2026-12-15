@@ -21,3 +21,6 @@ env/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+notebooks/best_bank_marketing_model.joblib
+*.joblib
