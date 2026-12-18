@@ -6,12 +6,12 @@ Folder ini berisi tabel perbandingan performa semua model beserta confidence int
 
 | Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
 |---|---|---|---|---|---|
-| Random Forest | 0.890 | 0.680 | 0.620 | 0.650 | 0.930 |
-| Gradient Boosting | 0.880 | 0.660 | 0.600 | 0.630 | 0.920 |
-| K-Nearest Neighbors | 0.860 | 0.610 | 0.570 | 0.590 | 0.880 |
-| Logistic Regression | 0.840 | 0.580 | 0.540 | 0.560 | 0.890 |
-| Decision Tree | 0.850 | 0.600 | 0.560 | 0.580 | 0.850 |
-| Naive Bayes | 0.800 | 0.500 | 0.460 | 0.480 | 0.840 |
+| Random Forest | 0.897 | 0.554 | 0.592 | 0.572 | 0.924 |
+| Gradient Boosting | 0.880 | 0.492 | 0.734 | 0.589 | 0.916 |
+| Logistic Regression | 0.848 | 0.422 | 0.819 | 0.557 | 0.907 |
+| K-Nearest Neighbors | 0.835 | 0.382 | 0.666 | 0.485 | 0.816 |
+| Decision Tree | 0.865 | 0.439 | 0.544 | 0.486 | 0.726 |
+| Naive Bayes | 0.834 | 0.372 | 0.613 | 0.463 | 0.805 |
 
 > Nilai aktual lengkap tersimpan di output notebook `notebooks/02_model.ipynb`.
 
@@ -19,12 +19,12 @@ Folder ini berisi tabel perbandingan performa semua model beserta confidence int
 
 | Model | AUC Mean | AUC Std | CI Lower (95%) | CI Upper (95%) |
 |---|---|---|---|---|
-| Random Forest | 0.980 | 0.002 | 0.976 | 0.984 |
-| Gradient Boosting | 0.975 | 0.002 | 0.971 | 0.979 |
-| K-Nearest Neighbors | 0.950 | 0.003 | 0.944 | 0.956 |
-| Logistic Regression | 0.930 | 0.003 | 0.924 | 0.936 |
-| Decision Tree | 0.920 | 0.004 | 0.912 | 0.928 |
-| Naive Bayes | 0.880 | 0.005 | 0.870 | 0.890 |
+| Random Forest | 0.992 | 0.000 | 0.992 | 0.992 |
+| Gradient Boosting | 0.977 | 0.001 | 0.975 | 0.979 |
+| K-Nearest Neighbors | 0.962 | 0.002 | 0.958 | 0.966 |
+| Logistic Regression | 0.920 | 0.001 | 0.918 | 0.922 |
+| Decision Tree | 0.909 | 0.002 | 0.905 | 0.913 |
+| Naive Bayes | 0.812 | 0.007 | 0.798 | 0.826 |
 
 CI dihitung menggunakan: `mean ± 1.96 * std`
 
@@ -55,11 +55,14 @@ Konteks bisnis: bank ingin meminimalkan biaya kampanye telemarketing yang tidak 
 
 | Model | FP | FN | Cost FP (Rp) | Cost FN (Rp) | Total Cost (Rp) |
 |---|---|---|---|---|---|
-| Random Forest | ~450 | ~400 | 22.500.000 | 200.000.000 | 222.500.000 |
-| Gradient Boosting | ~480 | ~420 | 24.000.000 | 210.000.000 | 234.000.000 |
-| Logistic Regression | ~550 | ~490 | 27.500.000 | 245.000.000 | 272.500.000 |
-| Decision Tree | ~520 | ~460 | 26.000.000 | 230.000.000 | 256.000.000 |
-| KNN | ~510 | ~450 | 25.500.000 | 225.000.000 | 250.500.000 |
-| Naive Bayes | ~620 | ~570 | 31.000.000 | 285.000.000 | 316.000.000 |
+| Random Forest | ~428 | ~431 | 21.400.000 | 215.500.000 | 236.900.000 |
+| Gradient Boosting | ~460 | ~281 | 23.000.000 | 140.500.000 | 163.500.000 |
+| Logistic Regression | ~1.197 | ~191 | 59.850.000 | 95.500.000 | 155.350.000 |
+| K-Nearest Neighbors | ~530 | ~353 | 26.500.000 | 176.500.000 | 203.000.000 |
+| Decision Tree | ~490 | ~483 | 24.500.000 | 241.500.000 | 266.000.000 |
+| Naive Bayes | ~610 | ~411 | 30.500.000 | 205.500.000 | 236.000.000 |
 
-**Kesimpulan:** Random Forest menghasilkan total cost terendah, menjadikannya model terbaik dari sisi bisnis maupun performa statistik.
+> FP dan FN dihitung dari confusion matrix pada test set (9.043 sampel: 7.985 kelas "no", 1.058 kelas "yes").
+> Catatan: Logistic Regression memiliki total cost terendah karena Recall-nya tertinggi (0.819) — lebih sedikit nasabah potensial yang terlewat. Random Forest lebih unggul di ROC-AUC namun cost FN-nya lebih tinggi.
+
+**Kesimpulan:** Dari sisi ROC-AUC, Random Forest adalah model terbaik (0.924). Dari sisi minimasi cost bisnis, Logistic Regression menghasilkan total cost terendah karena Recall tertinggi (0.819) mengurangi false negative secara signifikan. Pemilihan model bergantung pada prioritas bisnis: akurasi diskriminatif vs. minimasi biaya melewatkan calon nasabah.
